@@ -1,0 +1,7 @@
+phantom bridge listening on 127.0.0.1:18081 -> http://100.100.100.100:8081 via hatch-egress-proxy:3130
+bridge error: TimeoutError
+GET / -> 502 in 120.1s
+GET / -> 200 in 1.2s
+GET /assets/index-IJ5pmwRe.js -> 200 in 2.9s
+GET /assets/index-IJ5pmwRe.js -> 200 in 2.6s
+GET /api/v1/status -> 401 in 1.5s

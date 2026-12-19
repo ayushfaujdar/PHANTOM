@@ -1,0 +1,66 @@
+# Root coordinates for PHANTOM Phase 1. fetch-deps.py resolves the full
+# transitive closure of these and downloads everything into the local repo.
+# Versions are pinned deliberately: Kotlin 2.0.21 / AGP 8.11.1 are what the
+# local repo already carries, and every version below is compatible with them.
+# (Comments after a coordinate are ignored; keep one coordinate per line.)
+
+# --- Gradle plugins (marker artifacts; the resolver follows the real plugin) ---
+com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.0.21-1.0.25
+org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin:2.0.21
+org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.0.21
+
+# --- Ktor embedded server ---
+io.ktor:ktor-server-core-jvm:2.3.12
+io.ktor:ktor-server-cio-jvm:2.3.12
+io.ktor:ktor-server-content-negotiation-jvm:2.3.12
+io.ktor:ktor-server-status-pages-jvm:2.3.12
+io.ktor:ktor-serialization-kotlinx-json-jvm:2.3.12
+io.ktor:ktor-server-test-host-jvm:2.3.12
+
+# --- Serialization / coroutines ---
+org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.1
+
+# --- Kotlin compiler plugins (resolved dynamically by the Kotlin
+# Gradle plugin onto kotlinCompilerPluginClasspath at execution time —
+# no POM in the closure references them, so they must be roots) ---
+org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable:2.0.21
+org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:2.0.21
+
+# --- KSP compiler (resolved dynamically by the KSP Gradle plugin onto
+# the kspPluginClasspath at execution time — no POM in the closure
+# references it, so it must be a root or the build fails at kspDebugKotlin) ---
+com.google.devtools.ksp:symbol-processing:2.0.21-1.0.25
+
+# --- Room database ---
+androidx.room:room-runtime:2.6.1
+androidx.room:room-ktx:2.6.1
+androidx.room:room-compiler:2.6.1
+
+# --- Jetpack Compose UI + AndroidX ---
+androidx.compose.ui:ui:1.7.2
+androidx.compose.ui:ui-tooling-preview:1.7.2
+androidx.compose.material3:material3:1.3.0
+androidx.activity:activity-compose:1.9.2
+androidx.core:core-ktx:1.13.1
+androidx.lifecycle:lifecycle-runtime-ktx:2.8.6
+
+# --- Unit tests ---
+junit:junit:4.13.2
+
+# --- QR codes for pairing (Phase 2) ---
+com.google.zxing:core:3.5.3
+
+# --- Storage Access Framework helpers (Phase 3, File Manager) ---
+androidx.documentfile:documentfile:1.0.1
+
+# --- On-device ML inference (Phase 4, Smart Search): ONNX Runtime for
+# Android. NOTE the group is com.microsoft.onnxruntime — there is no
+# ai.onnxruntime group on Maven Central for this artifact. 1.20.0 is
+# pinned deliberately: its arm64 libonnxruntime.so is 16.8 MB, while
+# 1.32.0's is 36.3 MB for no feature this project needs (opset 12/14,
+# dynamic-int8 and fp16-initializer models all run on 1.20.0). The AAR
+# carries native libs for 4 ABIs; the app filters to arm64-v8a only
+# (see app/build.gradle.kts) so the APK grows by ~17 MB, not ~110 MB. ---
+com.microsoft.onnxruntime:onnxruntime-android:1.20.0

@@ -1,0 +1,21 @@
+# Build outputs (regenerate with the README's build steps)
+android-host/.gradle/
+android-host/.kotlin/
+android-host/app/build/
+android-host/build/
+website/node_modules/
+website/dist/
+website/tsconfig.tsbuildinfo
+
+# Generated website bundle inside the app (built from website/, see README)
+android-host/app/src/main/assets/web/
+
+# Deliverable APK copy at the repo root (the canonical output lives in
+# android-host/app/build/outputs/apk/debug/)
+phantom-debug-*.apk
+
+# Local Gradle / IDE state
+local.properties
+.idea/
+*.iml
+.DS_Store

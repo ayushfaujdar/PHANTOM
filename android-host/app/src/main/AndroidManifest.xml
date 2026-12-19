@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Network: the embedded Ktor server listens on the phone's interfaces
+         (reached over the private Tailscale network, never the public net). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Foreground service hosting the Ktor server. dataSync is the declared
+         type (Android 14+ requires a type). Note the Android 15+ 6-hour
+         daily runtime quota on dataSync services: the server may stop by
+         itself after hours of runtime and needs a restart from the app. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Needed to show the service's persistent notification (Android 13+). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Phase 3 (Gallery): read photos and videos via MediaStore. Requested
+         in the UI at the point of use. On Android 14+ the user may grant
+         partial (selected-photos) access instead, which the Gallery
+         reports honestly. On API 32 and below the legacy storage
+         permission covers both types. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- Phase 3 (File Manager) needs no permission of its own: the user
+         grants folders one at a time through the system folder picker
+         (Storage Access Framework), and each grant is revocable. -->
+
+    <!-- Phase 1 requests no media, contacts, SMS, call-log or notification
+         permissions. Each later phase adds only the permissions its module
+         needs, requested in the UI at the point of use. -->
+
+    <application
+        android:name=".PhantomApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.Phantom">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".server.PhantomService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+
+</manifest>

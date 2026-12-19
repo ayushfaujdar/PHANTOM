@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base activity theme. The Compose UI draws its own dark Material3
+         colors; this theme only sets the window background so there is no
+         white flash while the activity starts. The parent is the
+         platform Material theme: the Compose Material3 library ships no
+         XML themes (Theme.Material3.* lives in the Views-based Material
+         library, which this Compose-only app does not use). -->
+    <style name="Theme.Phantom" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A0A0C</item>
+        <item name="android:navigationBarColor">#0A0A0C</item>
+    </style>
+</resources>

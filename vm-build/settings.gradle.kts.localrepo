@@ -1,0 +1,47 @@
+// LOCAL-REPO settings for builds in this VM only.
+//
+// Gradle cannot fetch from Maven Central in this VM (its HTTP client is
+// blocked by the egress proxy; see vm-build/NOTES.md in the monorepo
+// root). Use this file instead of settings.gradle.kts for VM builds:
+//
+//   cd android-host
+//   cp settings.gradle.kts /tmp/settings.gradle.kts.public
+//   cp vm-build/settings.gradle.kts.localrepo settings.gradle.kts
+//   ./gradlew assembleDebug --offline
+//   cp /tmp/settings.gradle.kts.public settings.gradle.kts
+//
+// The delivered project keeps the public repositories in
+// settings.gradle.kts; this file is a build-time swap, not a commit.
+// The repo lives under $HOME. Use the HOME env var, NOT the
+// user.home system property: this VM runs as root, so the JVM reports
+// user.home=/root while the repo is at /home/hatch/maven-local-repo.
+// (The URI is inlined in both blocks below: a top-level `val` is not
+// visible inside dependencyResolutionManagement in a settings script.)
+pluginManagement {
+    repositories {
+        maven {
+            url = uri(
+                (System.getenv("HOME") ?: System.getProperty("user.home")) +
+                    "/maven-local-repo",
+            )
+        }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven {
+            url = uri(
+                (System.getenv("HOME") ?: System.getProperty("user.home")) +
+                    "/maven-local-repo",
+            )
+        }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "PHANTOM"
+include(":app")
